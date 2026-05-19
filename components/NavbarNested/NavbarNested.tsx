@@ -56,44 +56,12 @@ const data = [
       { label: 'Products & Schemes', link: '/schemes' },
       { label: 'Rebate report', link: '/rebate' },
       { label: 'SKU report', link: '/sku' },
+      { label: 'Scheme sales report', link: '/scheme_sales' },
 
     ],
   },
 ];
 
-// export function NavbarNested() {
-//   const user = useAuthStore((state) => state.user);
-
-// const [active, setActive] = useState('Dashboard');
-// const items = data.map((item) => {
-//     // 2. Check if the item has sub-links
-//     const hasLinks = Array.isArray(item.links);
-//     const nestedLinks = item.links?.map((link) => (
-//       <NavLink
-//         key={link.label}
-//         label={link.label}
-//         href={link.link}
-//       />
-//     ));
-
-//     return (
-//     <NavLink
-//         key={item.label}
-//         label={item.label}
-//         leftSection={<item.icon size="1.2rem" stroke={1.5} />}
-//         active={item.label === active}
-//         onClick={() => !hasLinks && setActive(item.label)} // Only set active if it's a direct link
-//         variant="light"
-//         childrenOffset={28} // This controls the indent of the sub-menu items
-//         href={item.link}
-//     >
-//         {nestedLinks}
-//     </NavLink>
-//     );
-//   });
-
-//   return <Stack gap={0}>{items}</Stack>;
-// }
 export function NavbarNested() {
   const user = useAuthStore((state) => state.user);
   const [active, setActive] = useState('Dashboard');

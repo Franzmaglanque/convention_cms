@@ -2,7 +2,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 const token = useAuthStore.getState().token;
 
 // Fetch Items for a specific order
-export const dashboardAnalytics = async(date:string) => {
+export const dashboardAnalytics = async() => {
     try {
         const token = useAuthStore.getState().token;
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cms/dashboard_analytics`, {
