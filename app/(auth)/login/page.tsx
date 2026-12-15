@@ -70,9 +70,10 @@ export default function LoginPage() {
 
         // 2. Save the JWT to an HttpOnly cookie via Server Action
         await createSession(data.data.token);
+        document.cookie = `auth-token=${data.data.token}; path=/; max-age=604800; SameSite=Lax`;
         showSuccessNotification('Login Success', data.message || 'Credentials authenticated');
         // 3. Redirect to the protected dashboard
-        router.push('/dashboard');
+        window.location.href = '/dashboard';
       } else {
         // Handle login failure
         showErrorNotification('Login Failed', data.message || 'Incorrect credentials');

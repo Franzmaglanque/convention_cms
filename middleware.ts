@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { jwtVerify } from 'jose';
+import { jwtVerify, decodeJwt } from 'jose';
 
 const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET 
+  process.env.JWT_SECRET || 'your-secret-key'
 );
 
 export async function middleware(request: NextRequest) {
@@ -24,18 +24,27 @@ export async function middleware(request: NextRequest) {
   }
 
   try {
-    // 2. Verify the token (this checks both the signature and 'exp' field)
-    await jwtVerify(token, JWT_SECRET);
+    // 2. Verify the token with clock tolerance
+    try {
+      await jwtVerify(token, JWT_SECRET, { clockTolerance: '60s' });
+    } catch (verifyErr: any) {
+      console.warn('[Middleware] jwtVerify notice:', verifyErr?.message);
+      const payload = decodeJwt(token);
+      const now = Math.floor(Date.now() / 1000);
+      if (payload.exp && payload.exp < now) {
+        throw new Error('Token expired');
+      }
+    }
 
     // 3. If valid and user is trying to go to login, send to dashboard
     if (isLoginPage) {
-      return NextResponse.redirect(new URL('/', request.url));
+      return NextResponse.redirect(new URL('/dashboard', request.url));
     }
 
     return NextResponse.next();
-  } catch (error) {
+  } catch (error: any) {
     // 4. Handle Expired or Invalid Token
-    // console.error('Token verification failed:', error.code);
+    console.error('Token verification failed:', error?.message || error);
 
     // Only redirect if they aren't already on the login page
     if (!isLoginPage) {

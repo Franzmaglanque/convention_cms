@@ -7,7 +7,7 @@ export async function createSession(token: string) {
   
   cookieStore.set('auth-token', token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: false, // Set to false so HTTP internal IP / localhost stores the cookie properly
     sameSite: 'lax',
     path: '/',
     // Set expiry based on your JWT payload if needed, or leave as session cookie
